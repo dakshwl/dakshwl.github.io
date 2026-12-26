@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Daksh Walia is an economist and predoctoral researcher at the University of Oxford working in development, labour, and environmental economics.">
-    <meta name="theme-color" content="#faf9f6">
+    <meta name="theme-color" content="#fcfafd">
     <meta name="author" content="Daksh Walia">
     <link rel="canonical" href="https://dakshwl.github.io/">
     <meta property="og:title" content="Daksh Walia | Economist">
@@ -43,139 +43,134 @@
         :root {
             --ink: #282431;
             --plum: #593185;
-            --paper: #faf9f6;
+            --paper: #fcfafd;
             --serif: Georgia, "Times New Roman", serif;
-            --small: 1rem;
-            --copy: 1.125rem;
-            --section: 2rem;
-            --name: min(1.875rem + 1.25vw, 2.875rem);
-            --inset: min(5vw, 3rem);
-            --control-padding: .375rem;
-            --paragraph-gap: .75rem;
-            --group-gap: 1.5rem;
-            --entry-gap: var(--group-gap);
-            --section-gap: 2.5rem;
+            --name: clamp(3rem, 7vw, 5.25rem);
+            --title: 2rem;
+            --body: 1.1875rem;
+            --meta: 1rem;
+            --gap: 3rem;
         }
         * { box-sizing: border-box; }
         body {
-            container-type: inline-size;
             margin: 0;
             color: var(--ink);
             background: var(--paper);
-            font: 400 var(--copy)/1.6 "Segoe UI", "Helvetica Neue", sans-serif;
+            font: var(--body)/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
             overflow-wrap: anywhere;
+            container-type: inline-size;
         }
-        .page {
-            width: min(65rem, 100% - 2 * var(--inset));
-            margin: 4rem auto;
+        .page { max-width: 60rem; width: 89%; margin: 4rem auto 6rem; }
+        h1, h2, h3, p, ul { margin: 0; }
+        h1, h2, h3 { font: 400 var(--title)/1.15 var(--serif); letter-spacing: -.028em; text-wrap: pretty; }
+        h1 { font-size: var(--name); line-height: 1.05; letter-spacing: -.055em; }
+        h1 em, h3 { color: var(--plum); }
+        ::selection { color: var(--paper); background: var(--plum); }
+        p { max-width: 65ch; text-wrap: pretty; }
+        p + p { margin-top: .75rem; }
+        header {
             display: grid;
-            grid-template-columns: max(15.5rem, 26%) minmax(0, 1fr);
-            column-gap: clamp(2.5rem, 25vw - 12rem, 5rem);
-            align-items: start;
+            grid-template-columns: minmax(0, 1fr) 28%;
+            column-gap: clamp(2rem,6vw,5rem);
+            align-items: center;
         }
-        @container (width >= 57rem) {
-            @media (min-height: 35rem) {
-                /* Leave room for the contact links on shorter screens. */
-                header { position: sticky; top: min(4rem, 100dvh - 34rem); }
-            }
+        img { width: 100%; height: auto; display: block; grid-column: 2; grid-row: 1/4; border-radius: 50% 50% 0 0 / 42% 42% 0 0; }
+        #about { margin-top: 1.5rem; }
+        address, .byline, .source, summary, .topic, li p { font-size: var(--meta); line-height: 1.5; font-style: normal; }
+        address, .source, .topic, nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 1.25rem; }
+        address { margin-top: 1rem; }
+        address span, address a { min-width: 0; max-width: 100%; }
+        a, summary { color: var(--plum); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+        a:hover, summary:hover { text-decoration-thickness: 2px; }
+        :is(a, summary):focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+        .byline a:not(:hover,:focus-visible), a.person:not(:hover,:focus-visible) { color: inherit; }
+        address a, .source a, summary, nav a, .topic a { display: inline-block; padding-block: .5rem; }
+        [hidden] { display: none !important; }
+        [id] { scroll-margin-top: 2rem; }
+        main { margin-top: 3.5rem; }
+        nav { column-gap: 2rem; margin-bottom: 2rem; }
+        nav a { font-weight: 400; color: var(--ink); text-decoration: none; }
+        nav a[aria-current], nav a:hover, nav a:focus-visible {
+            color: var(--plum); text-decoration: underline; text-underline-offset: .4em; text-decoration-thickness: 2px;
         }
-        img { display: block; width: 100%; height: auto; }
-        h1, h2, h3, p { margin: 0; }
-        h1, h2 { font: 400 var(--section)/1.15 var(--serif); letter-spacing: -.03em; }
-        h1 { margin-top: var(--group-gap); font-size: var(--name); letter-spacing: -.045em; }
-        h1 em, h2, a, summary { color: var(--plum); }
-        h2 { margin-bottom: 1rem; }
-        h3 { font-size: var(--copy); line-height: 1.4; text-wrap: balance; }
-        p { text-wrap: pretty; }
-        a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
-        p:not(.source) a { color: inherit; }
-        p:not(.source) a:is(:hover, :focus-visible) { color: var(--plum); }
-        a:hover { text-decoration-thickness: 2px; }
-        a:focus-visible, summary:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
-        address, .paper-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
-        address { margin-top: var(--paragraph-gap); font-size: var(--small); font-style: normal; }
-        address span { flex-basis: 100%; }
-        address a, .source a { display: inline-block; }
-        address a, .source a, summary { padding-block: var(--control-padding); }
-        #about p + p, .summary { margin-top: var(--paragraph-gap); }
-        .summary { max-width: 38rem; }
-        section { margin-top: var(--section-gap); scroll-margin-top: var(--group-gap); }
-        article + article { margin-top: var(--entry-gap); }
-        .source, .byline, .credentials li, summary { font-size: var(--small); line-height: 1.5; }
-        .credentials p, summary + .summary { margin-top: .25rem; }
-        .byline { margin-top: .375rem; }
-        .byline:has(a) { line-height: 1.75; }
-        .byline + details { margin-top: var(--control-padding); }
-        .source span { white-space: nowrap; }
-        .source span a { min-width: 2.75rem; margin-inline-start: .25rem; text-align: center; }
-        summary { width: fit-content; max-width: 100%; cursor: pointer; }
-        summary:hover { text-decoration: underline; text-underline-offset: .2em; }
-        details[open] { padding-bottom: var(--paragraph-gap); }
-        .degrees, .awards {
-            display: grid;
-            gap: var(--group-gap);
-            margin: 0;
-            padding: 0;
-            list-style: none;
-        }
-        .degrees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        /* Let very narrow columns and large text wrap within a name. */
+        nav a[aria-current] { font-weight: 700; }
+        .topic { margin-bottom: 1rem; }
+        section + section { margin-top: var(--gap); }
+        .enhanced section { margin-top: 0; }
+        .enhanced main h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+        h2 { margin-bottom: 1.5rem; color: var(--plum); }
+        article, li { max-width: 47rem; }
+        article + article { margin-top: var(--gap); }
+        .byline { margin-top: .75rem; }
+        .finding, #experience article p.byline + p { margin-top: 1rem; }
+        .source { margin-top: .5rem; }
+        .source a[aria-label^="PDF"] { min-width: 2.75rem; }
+        .enhanced article { margin-top: 0; }
+        .enhanced article:not([hidden]) ~ article:not([hidden]) { margin-top: var(--gap); }
+        .source a, .source span { min-width: 0; max-width: 100%; }
+        summary { display: list-item; width: fit-content; cursor: pointer; }
+        details { margin-top: .25rem; }
+        details p:first-of-type { margin-top: .5rem; }
+        ul { padding: 0; list-style: none; }
+        li + li { margin-top: 2rem; }
+        li h3 { font: 700 var(--body)/1.4 "Segoe UI", "Helvetica Neue", Arial, sans-serif; letter-spacing: normal; }
+        li p { margin-top: .25rem; }
+        .date { font-variant-numeric: tabular-nums; }
         @container (width >= 18rem) {
             .byline a, a.person { display: inline-block; max-width: 100%; }
         }
-        @container (width < 57rem) {
-            .page { display: block; max-width: 42rem; margin-block: var(--section-gap); }
-            header {
-                display: grid;
-                grid-template-columns: 24% minmax(0, 1fr);
-                column-gap: var(--group-gap);
-                margin-bottom: var(--group-gap);
-            }
-            img { grid-row: 1 / 3; align-self: center; }
-            h1 { align-self: end; margin: 0; }
-            address { align-self: start; }
-        }
-        @media (any-pointer: coarse) {
-            .page { --control-padding: .625rem; }
-            h3 a { padding-block: .125rem; }
-        }
-        @container (width <= 35rem) {
-            .page {
-                --control-padding: .625rem;
-                --copy: 1.0625rem;
-                --section: 1.75rem;
-                --section-gap: 3rem;
-                --entry-gap: 2rem;
-                --group-gap: 1.25rem;
-                font-size: var(--copy);
-                margin-top: 1.5rem;
-            }
-            header { grid-template-columns: min(30%, 7rem) minmax(0, 1fr); column-gap: var(--inset); }
+        @container (width < 59rem) {
+            .page { max-width: 42rem; margin-block: 2.5rem 4rem; --name: clamp(3rem, 9vw, 4.75rem); }
+            header { grid-template-columns: minmax(0,1fr) 21%; column-gap: 1.5rem; }
             img { grid-row: 1; }
-            h1 { align-self: center; }
-            address { grid-column: 1 / -1; }
-            .degrees { grid-template-columns: 1fr; }
+            address { grid-column: 1/-1; }
+            #about { grid-column: 1/-1; }
+            main { margin-top: 2.5rem; }
+        }
+        @container (width < 38rem) {
+            .page { --name: clamp(2.25rem, 11.5vw, 4rem); --title: 1.625rem; --body: 1.0625rem; --gap: 2rem; font-size: var(--body); margin-top: 1.5rem; }
+            header { grid-template-columns: minmax(0,1fr) 26%; column-gap: 1rem; }
+            img { grid-row: 1; }
+            #about { margin-top: 1.25rem; }
+            address { grid-column: 1/-1; grid-row: auto; margin-top: .75rem; column-gap: 1rem; }
+            address span { flex-basis: 100%; }
+            main { margin-top: 1.75rem; }
+            nav { font-size: var(--meta); gap: 0 1rem; margin-bottom: 1.5rem; }
+            .byline { line-height: 1.75; }
+            .source { column-gap: .5rem; }
+            .source a[aria-label^="PDF"] { text-align: center; }
+        }
+        @container (width < 24rem) {
+            nav { column-gap: .25rem; justify-content: space-between; }
+            .page { width: 91%; }
+        }
+        @media (any-pointer: coarse), (max-width: 38rem) {
+            address a, nav a, summary, .source a, .topic a { padding-block: .625rem; min-height: 2.75rem; min-width: 2.75rem; }
         }
         @media print {
-            header { position: static; display: block; }
-            .page { display: block; margin-block: 0; width: 100%; }
-            img { display: none; }
-            h1 { margin-top: 0; }
-            address span { flex-basis: auto; }
-            address { margin-bottom: var(--group-gap); }
+            .page { width: 100%; margin: 0; --gap: 1.5rem; }
+            header, .enhanced section[hidden], article[hidden] { display: block !important; }
+            .enhanced main h2 { position: static; width: auto; height: auto; clip-path: none; margin-top: var(--gap); }
+            main { margin-top: var(--gap); }
+            nav, img, .topic { display: none; }
+            h2, h3 { break-after: avoid; }
+            article, li { break-inside: avoid; }
             @supports selector(details::details-content) {
                 summary { display: none; }
                 details::details-content { content-visibility: visible; display: block; }
             }
-            h2, h3 { break-after: avoid; }
         }
     </style>
 </head>
 <body>
     <div class="page">
         <header id="top">
-            <img src="assets/daksh-walia-small.jpg" width="626" height="750" alt="Daksh Walia smiling, wearing glasses and a green sweater.">
             <h1>Daksh <em>Walia</em></h1>
+            <img src="assets/daksh-walia-small.jpg" width="626" height="750" alt="Daksh Walia smiling, wearing glasses and a green sweater.">
+            <div id="about">
+                <p>I’m a predoctoral research fellow at the University of Oxford. I’ll begin a PhD in economics at MIT in August 2027.</p>
+                <p>I work in development, labour and environmental economics. I study how labour laws shape <a href="#entry-2" data-topic="gender">women’s employment</a> in India and how <a href="#entry-4" data-topic="protection">social protection</a> programmes affect livelihoods in Ethiopia. My fellowship focuses on a <a href="#experience">cash transfer experiment in Malawi</a>.</p>
+            </div>
             <address id="contact">
                 <span><a href="mailto:dakshwl@outlook.com">dakshwl@<wbr>outlook.com</a></span>
                 <a href="Economics_CV.pdf">CV (PDF)</a>
@@ -184,160 +179,192 @@
             </address>
         </header>
         <main id="main-content">
-            <div id="about">
-                <p>I’m a predoctoral research fellow at the University of Oxford. I’ll begin a PhD in economics at MIT in August 2027.</p>
-                <p>I work in development, labour and environmental economics. I study how labour laws shape women’s employment in India and how social protection programmes affect livelihoods in Ethiopia. My fellowship focuses on a <a href="#experience">cash transfer experiment in Malawi</a>.</p>
-            </div>
-
-            <section id="research" aria-labelledby="publications">
-                <h2 id="publications">Publications</h2>
-                <div>
-                    <article>
-                        <h3 id="entry-1"><a href="https://doi.org/10.1111/sjpe.12414">Measuring Workplace Sexual Harassment: A Review</a></h3>
-                        <p class="byline">With <a href="https://abiadams.com/">Abi Adams</a></p>
-                        <p class="source"><cite>Scottish Journal of Political Economy</cite>, <span>2025 <a href="https://ora.ox.ac.uk/objects/uuid%3Afb74350e-3e36-4437-9919-0cc823e59d8d/files/r9p290b99z" aria-label="PDF of Measuring Workplace Sexual Harassment">PDF</a></span></p>
-                        <details>
-                            <summary id="summary-1" aria-labelledby="summary-1 entry-1">Summary</summary>
-                            <p class="summary">How much does the wording of a survey question affect estimates of workplace sexual harassment? We review the methods used in psychology and economics. In an online survey, we first asked 798 US workers whether they had experienced sexual harassment at work in the past year. We then asked about specific behaviours.</p>
-                            <p class="summary">Among those who answered “no” to the first question, 28% of women and 24% of men reported experiencing unwanted sexual attention during that same year.</p>
-                        </details>
-                    </article>
-                    <article>
-                        <h3 id="entry-2"><a href="https://doi.org/10.1007/s00148-024-01041-8">An Indian Enigma? Labour market impacts of the world’s largest livelihoods program</a></h3>
-                        <p class="byline">With <a href="https://ashwinideshpande.com/">Ashwini Deshpande</a> and <a href="https://www.shantanukhanna.com/">Shantanu Khanna</a></p>
-                        <p class="source"><cite>Journal of Population Economics</cite>, <span>2024 <a href="https://ora.ox.ac.uk/objects/uuid%3A08225ba2-af57-4ba8-8c03-3a027b68b354/files/rbr86b472f" aria-label="PDF of An Indian Enigma">PDF</a></span></p>
-                        <details>
-                            <summary id="summary-2" aria-labelledby="summary-2 entry-2">Summary</summary>
-                            <p class="summary">Rural women’s labour force participation fell across India even as millions joined self-help groups under the National Rural Livelihoods Mission. We matched district enrolment records to labour surveys from 2011 to 2019 to examine how these trends were related.</p>
-                            <p class="summary">Within a district, a 10 percentage point increase in the share of households with a group member was associated with a 1.4 percentage point rise in women’s labour force participation. Among working women, employment shifted from casual labour towards self-employment.</p>
-                        </details>
-                    </article>
-                </div>
-            </section>
-
-            <section aria-labelledby="working-paper">
-                <h2 id="working-paper">Working paper</h2>
-                <article>
-                    <h3 id="entry-3"><a href="https://doi.org/10.2139/ssrn.6792882">From Dusk Till Dawn: The Impact of Lifting Night Shift Bans on Female Employment</a></h3>
+            <nav aria-label="Sections">
+                <a href="#research">Research</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#awards">Awards</a>
+            </nav>
+            <section id="research" aria-labelledby="research-title">
+                <h2 id="research-title">Research</h2>
+                <div class="topic" hidden><strong></strong><a href="#research">Show all research</a></div>
+                <article data-topic="" id="publications">
+                    <h3 id="entry-1">Measuring Workplace Sexual Harassment: A Review</h3>
+                    <p class="byline">With <a href="https://abiadams.com/">Abi Adams</a></p>
+                    <p class="finding">We asked US workers if they had experienced sexual harassment at work in the past year. Among those who said no, 28% of women and 24% of men reported unwanted sexual attention that year when asked about specific behaviours.</p>
+                    <p class="source"><a href="https://doi.org/10.1111/sjpe.12414"><cite>Scottish Journal of Political Economy</cite>, 2025</a> <a href="https://ora.ox.ac.uk/objects/uuid%3Afb74350e-3e36-4437-9919-0cc823e59d8d/files/r9p290b99z" aria-label="PDF of Measuring Workplace Sexual Harassment">PDF</a></p>
+                    <details>
+                        <summary id="summary-1" aria-labelledby="summary-1 entry-1">Survey design</summary>
+                        <p>We review how psychologists and economists measure workplace sexual harassment. In an online survey of 798 US workers, we asked the general question first, then asked about specific behaviours.</p>
+                    </details>
+                </article>
+                <article data-topic="gender">
+                    <h3 id="entry-2">An Indian Enigma? Labour market impacts of the world’s largest livelihoods program</h3>
+                    <p class="byline">With <a href="https://ashwinideshpande.com/">Ashwini Deshpande</a> and <a href="https://www.shantanukhanna.com/">Shantanu Khanna</a></p>
+                    <p class="finding">Within Indian districts, a 10 percentage point increase in the share of households with a self-help group member was associated with a 1.4 percentage point rise in women’s labour force participation.</p>
+                    <p class="source"><a href="https://doi.org/10.1007/s00148-024-01041-8"><cite>Journal of Population Economics</cite>, 2024</a> <a href="https://ora.ox.ac.uk/objects/uuid%3A08225ba2-af57-4ba8-8c03-3a027b68b354/files/rbr86b472f" aria-label="PDF of An Indian Enigma">PDF</a></p>
+                    <details>
+                        <summary id="summary-2" aria-labelledby="summary-2 entry-2">Data and employment patterns</summary>
+                        <p>Rural women’s labour force participation fell across India even as millions joined self-help groups under the National Rural Livelihoods Mission. We matched district enrolment records to labour surveys from 2011 to 2019 to examine how these trends were related.</p>
+                        <p>Among working women, employment shifted from casual labour towards self-employment.</p>
+                    </details>
+                </article>
+                <article data-topic="gender" id="working-paper">
+                    <h3 id="entry-3">From Dusk Till Dawn: The Impact of Lifting Night Shift Bans on Female Employment</h3>
                     <p class="byline">With <a href="https://sites.google.com/a/umich.edu/bhanugupta">Bhanu Gupta</a>, <a href="https://sites.google.com/view/kanikamahajan/home">Kanika Mahajan</a> and <a href="https://sites.google.com/view/anishasharma/home">Anisha Sharma</a></p>
-                    <p class="source paper-links"><a href="https://dp.ashoka.edu.in/ash/wpaper/paper147_0.pdf" aria-label="Ashoka discussion paper, 2025 (PDF) for From Dusk Till Dawn">Ashoka discussion paper, 2025 (PDF)</a> <a href="https://icpp.ashoka.edu.in/policy/policy-brief/night-shift-bans-and-female-employment-in-indian-manufacturing">Policy brief</a></p>
+                    <p class="finding">In the 2025 discussion paper, we estimate that lifting night shift bans in India increased women’s employment by 13% at firms with at least 250 employees. We find no statistically significant change in men’s employment.</p>
+                    <p class="source"><a href="https://doi.org/10.2139/ssrn.6792882">SSRN</a> <a href="https://dp.ashoka.edu.in/ash/wpaper/paper147_0.pdf" aria-label="Ashoka discussion paper, 2025 (PDF) for From Dusk Till Dawn">Ashoka discussion paper, 2025 (PDF)</a> <a href="https://icpp.ashoka.edu.in/policy/policy-brief/night-shift-bans-and-female-employment-in-indian-manufacturing">Policy brief</a></p>
                     <details>
-                        <summary id="summary-3" aria-labelledby="summary-3 entry-3">Summary</summary>
-                        <p class="summary">Between 2014 and 2017, seven Indian states lifted bans on women working night shifts in factories. We use factory records to compare changes in employment in states that lifted the ban with changes over the same period in states that kept it.</p>
-                        <p class="summary">Lifting the ban increased women’s employment, mainly in large firms. In the 2025 discussion paper, we estimate a 13% increase in the number of women employed at firms with at least 250 employees. We find no statistically significant change in men’s employment.</p>
+                        <summary id="summary-3" aria-labelledby="summary-3 entry-3">Study design</summary>
+                        <p>Between 2014 and 2017, seven Indian states lifted bans on women working night shifts in factories. We use factory records to compare changes in employment in states that lifted the ban with changes over the same period in states that kept it.</p>
+                        <p>The increase in women’s employment was concentrated in large firms.</p>
                     </details>
                 </article>
-            </section>
-
-            <section aria-labelledby="projects">
-                <h2 id="projects">Current projects</h2>
-                <div>
-                    <article>
-                        <h3 id="entry-4">Refugee and Host Integration through the Safety Net</h3>
-                        <p class="byline">With <a href="https://www.dennisegger.com/">Dennis Egger</a>, <a href="https://poverty-action.org/people/alfredo-manfredini-bohm">Alfredo Manfredini-Böhm</a>, <a href="https://www.economics.ox.ac.uk/people/belay-yimer">Belay Mohammed</a> and <a href="https://sandrarozo.net/">Sandra Rozo</a></p>
-                        <p class="source"><a href="https://www.povertyactionlab.org/initiative-project/improving-refugee-integration-through-public-works-experimental-evidence-scale">Project description at J-PAL</a></p>
-                        <details>
-                            <summary id="summary-4" aria-labelledby="summary-4 entry-4">Summary</summary>
-                            <p class="summary">In Ethiopia, the programme offers refugees and residents of nearby communities paid work and business grants. We study how it affects livelihoods and relations between the two groups.</p>
-                            <p class="summary">We randomly vary who works on mixed teams and how common these teams are in each neighbourhood. This lets us distinguish the effects of working together from the effects of living near others who do. We measure both through changes in attitudes and social ties.</p>
-                        </details>
-                    </article>
-                    <article>
-                        <h3 id="entry-5">Firm Responses to Workplace Harassment Legislation</h3>
-                        <p class="byline">With <a href="https://www.iza.org/person/2905/sonia-r-bhalotra">Sonia Bhalotra</a>, <a href="https://sites.google.com/view/kanikamahajan/home">Kanika Mahajan</a>, <a href="https://fanwangecon.github.io/">Fan Wang</a> and <a href="https://icpp.ashoka.edu.in/author/medha-chatterjee">Medha Chatterjee</a></p>
-                        <p class="source"><a href="https://cep.lse.ac.uk/_new/events/event.asp?index=10855">Seminar abstract at LSE</a></p>
-                        <details>
-                            <summary id="summary-5" aria-labelledby="summary-5 entry-5">Summary</summary>
-                            <p class="summary">How does the risk of workplace sexual harassment affect whom firms employ? In 2013, India’s POSH Act required workplaces with at least ten employees to set up an internal complaints committee. We compare firms on either side of this threshold.</p>
-                            <p class="summary">After the law took effect, women’s share of employment fell at firms where it was initially low and rose at firms where it was relatively high. In our model, harassment falls at firms that comply because working conditions improve. At firms that do not comply, fewer women face the risk of harassment because fewer women work there.</p>
-                        </details>
-                    </article>
-                </div>
-            </section>
-
-            <section aria-labelledby="thesis">
-                <h2 id="thesis">MPhil thesis</h2>
-                <article>
+                <article data-topic="protection" id="projects">
+                    <h3 id="entry-4">Refugee and Host Integration through the Safety Net</h3>
+                    <p class="byline">With <a href="https://www.dennisegger.com/">Dennis Egger</a>, <a href="https://poverty-action.org/people/alfredo-manfredini-bohm">Alfredo Manfredini-Böhm</a>, <a href="https://www.economics.ox.ac.uk/people/belay-yimer">Belay Mohammed</a> and <a href="https://sandrarozo.net/">Sandra Rozo</a></p>
+                    <p class="finding">In Ethiopia, the programme offers refugees and residents of nearby communities paid work and business grants. We study how it affects livelihoods and relations between the two groups.</p>
+                    <p class="source"><a href="https://www.povertyactionlab.org/initiative-project/improving-refugee-integration-through-public-works-experimental-evidence-scale">Project description at J-PAL</a></p>
+                    <details>
+                        <summary id="summary-4" aria-labelledby="summary-4 entry-4">Study design</summary>
+                        <p>We randomly vary who works on mixed teams and how common these teams are in each neighbourhood. This lets us distinguish the effects of working together from the effects of living near others who do. We measure both through changes in attitudes and social ties.</p>
+                    </details>
+                </article>
+                <article data-topic="gender">
+                    <h3 id="entry-5">Firm Responses to Workplace Harassment Legislation</h3>
+                    <p class="byline">With <a href="https://www.iza.org/person/2905/sonia-r-bhalotra">Sonia Bhalotra</a>, <a href="https://sites.google.com/view/kanikamahajan/home">Kanika Mahajan</a>, <a href="https://fanwangecon.github.io/">Fan Wang</a> and <a href="https://icpp.ashoka.edu.in/author/medha-chatterjee">Medha Chatterjee</a></p>
+                    <p class="finding">After India’s POSH Act took effect, women’s share of employment fell at firms where it was initially low and rose at firms where it was relatively high.</p>
+                    <p class="source"><a href="https://cep.lse.ac.uk/_new/events/event.asp?index=10855">Seminar abstract at LSE</a></p>
+                    <details>
+                        <summary id="summary-5" aria-labelledby="summary-5 entry-5">Study design and model</summary>
+                        <p>How does the risk of workplace sexual harassment affect whom firms employ? In 2013, India’s POSH Act required workplaces with at least ten employees to set up an internal complaints committee. We compare firms on either side of this threshold.</p>
+                        <p>In our model, harassment falls at firms that comply because working conditions improve. At firms that do not comply, fewer women face the risk of harassment because fewer women work there.</p>
+                    </details>
+                </article>
+                <article data-topic="protection" id="thesis">
                     <h3 id="entry-6">The Role of Economic Inclusion Programs in Mediating Climate Shocks</h3>
-                    <p class="byline">University of Oxford, 2025. Awarded a distinction.</p>
-                    <details>
-                        <summary id="summary-6" aria-labelledby="summary-6 entry-6">Summary</summary>
-                        <p class="summary">My thesis asked whether a programme designed to help households move out of poverty could also help them adapt to prolonged drought. I studied how the effects of Ethiopia’s national economic inclusion programme varied with households’ exposure to drought.</p>
-                    </details>
+                    <p class="byline">MPhil thesis, University of Oxford, 2025. Awarded a distinction.</p>
+                    <p class="finding" id="summary-6">My thesis asked whether a programme designed to help households move out of poverty could also help them adapt to prolonged drought. I studied how the effects of Ethiopia’s national economic inclusion programme varied with households’ exposure to drought.</p>
                 </article>
             </section>
-
             <section id="experience" aria-labelledby="experience-title">
                 <h2 id="experience-title">Research experience</h2>
-                <div>
-                    <article>
-                        <h3>Cash transfers and local economies in Malawi</h3>
-                        <p class="byline">Predoctoral research fellow, University of Oxford, 2025 to present</p>
-                        <p class="summary">My fellowship is based at Oxford’s <a href="https://www.csae.ox.ac.uk/centre-for-macro-experimental-development">Centre for Macro-Experimental Development</a> and the Centre for the Study of African Economies. I work with <a class="person" href="https://www.dennisegger.com/">Dennis Egger</a>, <a class="person" href="https://www.economics.ox.ac.uk/people/john-walker">John Walker</a>, <a class="person" href="https://mbrg.bsg.ox.ac.uk/person/winnie-mughogho">Winnie Mughogho</a>, <a class="person" href="https://tilmangraff.github.io/">Tilman Graff</a> and <a class="person" href="https://djhenning.github.io/">David Henning</a> on a randomised evaluation of cash transfers in Malawi.</p>
-                        <p class="summary">The programme aims to give recipients roughly a year’s income in cash. We study how these transfers affect recipients and how the effects spread to other households and businesses over time.</p>
-                        <p class="summary">My work spans nine household and enterprise surveys. I help design questionnaires, train interviewers and check the data as they come in. I also write the code that prepares the survey data for analysis.</p>
-                    </article>
-                    <article>
-                        <h3>Credit and grants in Ethiopia</h3>
-                        <p class="byline">Research assistant, World Bank and University of Oxford, 2024 to 2025</p>
-                        <p class="summary">I worked on an evaluation of Ethiopia’s Productive Safety Net Programme. I analysed how access to loans and grants affected participating households, other households in the same communities and local markets.</p>
-                    </article>
-                    <article>
-                        <h3>Job vacancies in India</h3>
-                        <p class="byline">Research assistant, Ashoka University, 2022 to 2023</p>
-                        <p class="summary">With <a class="person" href="https://sites.google.com/view/kanikamahajan/home">Kanika Mahajan</a>, I analysed job postings to study how changes in other countries’ visa policies affected demand for workers in India.</p>
-                    </article>
-                </div>
+                <article>
+                    <h3>Cash transfers and local economies in Malawi</h3>
+                    <p class="byline">Predoctoral research fellow, University of Oxford, 2025 to present</p>
+                    <p>My fellowship is based at Oxford’s <a href="https://www.csae.ox.ac.uk/centre-for-macro-experimental-development">Centre for Macro-Experimental Development</a> and the Centre for the Study of African Economies. I work with <a class="person" href="https://www.dennisegger.com/">Dennis Egger</a>, <a class="person" href="https://www.economics.ox.ac.uk/people/john-walker">John Walker</a>, <a class="person" href="https://mbrg.bsg.ox.ac.uk/person/winnie-mughogho">Winnie Mughogho</a>, <a class="person" href="https://tilmangraff.github.io/">Tilman Graff</a> and <a class="person" href="https://djhenning.github.io/">David Henning</a> on a randomised evaluation of cash transfers in Malawi.</p>
+                    <p>The programme aims to give recipients roughly a year’s income in cash. We study how these transfers affect recipients and how the effects spread to other households and businesses over time.</p>
+                    <p>My work spans nine household and enterprise surveys. I help design questionnaires, train interviewers and check the data as they come in. I also write the code that prepares the survey data for analysis.</p>
+                </article>
+                <article>
+                    <h3>Credit and grants in Ethiopia</h3>
+                    <p class="byline">Research assistant, World Bank and University of Oxford, 2024 to 2025</p>
+                    <p>I worked on an evaluation of Ethiopia’s Productive Safety Net Programme. I analysed how access to loans and grants affected participating households, other households in the same communities and local markets.</p>
+                </article>
+                <article>
+                    <h3>Job vacancies in India</h3>
+                    <p class="byline">Research assistant, Ashoka University, 2022 to 2023</p>
+                    <p>With <a class="person" href="https://sites.google.com/view/kanikamahajan/home">Kanika Mahajan</a>, I analysed job postings to study how changes in other countries’ visa policies affected demand for workers in India.</p>
+                </article>
             </section>
-
-            <div class="credentials">
-                <section aria-labelledby="education">
-                    <h2 id="education">Education</h2>
-                    <ul class="degrees">
-                        <li class="incoming">
-                            <h3>PhD in Economics</h3>
-                            <p>Massachusetts Institute of Technology</p>
-                            <p class="date">Starting August 2027</p>
-                        </li>
-                        <li>
-                            <h3>MPhil in Economics</h3>
-                            <p>Merton College, University of Oxford</p>
-                            <p class="date">2023–2025</p>
-                            <p>Distinction overall and for the thesis</p>
-                        </li>
-                        <li>
-                            <h3>MA in Economics</h3>
-                            <p>Ashoka University</p>
-                            <p class="date">2021–2023</p>
-                            <p>Summa cum laude, GPA 3.94/4<br>Highest GPA in the cohort</p>
-                        </li>
-                        <li>
-                            <h3>BA (Hons) in Economics</h3>
-                            <p>Ashoka University</p>
-                            <p class="date">2018–2021</p>
-                            <p>Summa cum laude, GPA 3.97/4<br>Economics Department Award for Academic Excellence</p>
-                        </li>
-                    </ul>
-                </section>
-                <section aria-labelledby="awards">
-                    <h2 id="awards">Awards</h2>
-                    <ul class="awards">
-                        <li>
-                            <h3>Rhodes Scholarship</h3>
-                            <p>One of five scholars selected from India in 2023 to study at Oxford.</p>
-                        </li>
-                        <li>
-                            <h3><a href="https://www.iea-world.org/fellowship-and-prizes/prizes/">Stiglitz Essay Prize</a></h3>
-                            <p>First prize in the International Economic Association’s 2020 undergraduate competition for “The Meritocratic Myth”.</p>
-                        </li>
-                        <li>
-                            <h3>National Bal Shree Award</h3>
-                            <p>Awarded by the Government of India for creative writing.</p>
-                        </li>
-                    </ul>
-                </section>
-            </div>
+            <section id="education" aria-labelledby="education-title">
+                <h2 id="education-title">Education</h2>
+                <ul role="list">
+                    <li>
+                        <h3>PhD in Economics</h3>
+                        <p>Massachusetts Institute of Technology</p>
+                        <p class="date">Starting August 2027</p>
+                    </li>
+                    <li>
+                        <h3>MPhil in Economics</h3>
+                        <p>Merton College, University of Oxford</p>
+                        <p class="date">2023–2025</p>
+                        <p>Distinction overall and for the thesis</p>
+                    </li>
+                    <li>
+                        <h3>MA in Economics</h3>
+                        <p>Ashoka University</p>
+                        <p class="date">2021–2023</p>
+                        <p>Summa cum laude, GPA 3.94/4<br>Highest GPA in the cohort</p>
+                    </li>
+                    <li>
+                        <h3>BA (Hons) in Economics</h3>
+                        <p>Ashoka University</p>
+                        <p class="date">2018–2021</p>
+                        <p>Summa cum laude, GPA 3.97/4<br>Economics Department Award for Academic Excellence</p>
+                    </li>
+                </ul>
+            </section>
+            <section id="awards" aria-labelledby="awards-title">
+                <h2 id="awards-title">Awards</h2>
+                <ul role="list">
+                    <li>
+                        <h3>Rhodes Scholarship</h3>
+                        <p>One of five scholars selected from India in 2023 to study at Oxford.</p>
+                    </li>
+                    <li>
+                        <h3><a href="https://www.iea-world.org/fellowship-and-prizes/prizes/">Stiglitz Essay Prize</a></h3>
+                        <p>First prize in the International Economic Association’s 2020 undergraduate competition for “The Meritocratic Myth”.</p>
+                    </li>
+                    <li>
+                        <h3>National Bal Shree Award</h3>
+                        <p>Awarded by the Government of India for creative writing.</p>
+                    </li>
+                </ul>
+            </section>
         </main>
     </div>
+    <script>
+        const main = document.querySelector('main');
+        const sections = [...main.querySelectorAll('section')];
+        const nav = [...main.querySelectorAll('nav a')];
+        const articles = [...document.querySelectorAll('#research article')];
+        const filter = document.querySelector('.topic');
+        const topics = { gender: 'Women’s employment in India', protection: 'Social protection' };
+
+        for (const link of document.querySelectorAll('#about [data-topic]')) {
+            link.setAttribute('href', '#' + link.dataset.topic);
+        }
+
+        function showSection(key, scroll) {
+            const target = document.getElementById(key);
+            const active = target?.closest('section') || sections[0];
+            const topic = Object.hasOwn(topics, key) ? key : '';
+            for (const section of sections) section.hidden = section !== active;
+            for (const link of nav) {
+                if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            }
+            for (const paper of articles) {
+                paper.hidden = !!topic && paper.dataset.topic !== topic;
+            }
+            filter.hidden = !topic;
+            filter.querySelector('strong').textContent = topics[topic] || '';
+            if (scroll && (topic || sections.includes(target))) {
+                main.scrollIntoView();
+            } else if (scroll && target) {
+                target.scrollIntoView();
+            }
+        }
+        function restoreView() {
+            showSection(location.hash.slice(1), Boolean(location.hash));
+        }
+
+        document.documentElement.classList.add('enhanced');
+        restoreView();
+        window.addEventListener('hashchange', restoreView);
+        for (const link of document.querySelectorAll('a[href^="#"]')) {
+            link.addEventListener('click', event => {
+                if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+                const fromBio = Boolean(link.closest('#about'));
+                showSection(link.hash.slice(1), fromBio);
+                if (fromBio || link.closest('.topic')) {
+                    main.querySelector('nav [aria-current]').focus({ preventScroll: true });
+                }
+            });
+        }
+    </script>
 </body>
 </html>
