@@ -50,8 +50,10 @@
             --section: 2rem;
             --name: min(1.875rem + 1.25vw, 2.875rem);
             --inset: min(5vw, 3rem);
+            --control-padding: .375rem;
             --paragraph-gap: .75rem;
             --group-gap: 1.5rem;
+            --entry-gap: var(--group-gap);
             --section-gap: 2.5rem;
         }
         * { box-sizing: border-box; }
@@ -63,7 +65,7 @@
             font: 400 var(--copy)/1.6 "Segoe UI", "Helvetica Neue", sans-serif;
             overflow-wrap: anywhere;
         }
-        main {
+        .page {
             width: min(65rem, 100% - 2 * var(--inset));
             margin: 4rem auto;
             display: grid;
@@ -71,9 +73,11 @@
             column-gap: clamp(2.5rem, 25vw - 12rem, 5rem);
             align-items: start;
         }
-        @media (min-width: 57rem) and (min-height: 38rem) {
-            /* Let the portrait scroll up when enlarged text needs more room for contact links. */
-            header { position: sticky; top: min(4rem, 100vh - 33rem); }
+        @container (width >= 57rem) {
+            @media (min-height: 35rem) {
+                /* Leave room for the contact links on shorter screens. */
+                header { position: sticky; top: min(4rem, 100dvh - 34rem); }
+            }
         }
         img { display: block; width: 100%; height: auto; }
         h1, h2, h3, p { margin: 0; }
@@ -84,22 +88,27 @@
         h3 { font-size: var(--copy); line-height: 1.4; text-wrap: balance; }
         p { text-wrap: pretty; }
         a { text-decoration-thickness: 1px; text-underline-offset: .2em; }
+        p:not(.source) a { color: inherit; }
+        p:not(.source) a:is(:hover, :focus-visible) { color: var(--plum); }
         a:hover { text-decoration-thickness: 2px; }
-        a:focus-visible, summary:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
+        a:focus-visible, summary:focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
         address, .paper-links { display: flex; flex-wrap: wrap; gap: 0 1rem; }
         address { margin-top: var(--paragraph-gap); font-size: var(--small); font-style: normal; }
         address span { flex-basis: 100%; }
-        address a, .source a { display: inline-block; padding-block: .375rem; }
+        address a, .source a { display: inline-block; }
+        address a, .source a, summary { padding-block: var(--control-padding); }
         #about p + p, .summary { margin-top: var(--paragraph-gap); }
         .summary { max-width: 38rem; }
         section { margin-top: var(--section-gap); scroll-margin-top: var(--group-gap); }
-        article + article { margin-top: var(--group-gap); }
+        article + article { margin-top: var(--entry-gap); }
         .source, .byline, .credentials li, summary { font-size: var(--small); line-height: 1.5; }
-        .byline, .credentials p { margin-top: .25rem; }
+        .credentials p, summary + .summary { margin-top: .25rem; }
+        .byline { margin-top: .375rem; }
+        .byline:has(a) { line-height: 1.75; }
+        .byline + details { margin-top: var(--control-padding); }
         .source span { white-space: nowrap; }
-        .source span a { min-width: 2.75rem; margin-inline-start: .5rem; padding-inline: .5rem; }
-        summary { width: fit-content; max-width: 100%; padding-block: .375rem; cursor: pointer; }
-        summary + .summary { margin-top: 0; }
+        .source span a { min-width: 2.75rem; margin-inline-start: .25rem; text-align: center; }
+        summary { width: fit-content; max-width: 100%; cursor: pointer; }
         summary:hover { text-decoration: underline; text-underline-offset: .2em; }
         details[open] { padding-bottom: var(--paragraph-gap); }
         .degrees, .awards {
@@ -110,10 +119,13 @@
             list-style: none;
         }
         .degrees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        /* Let very narrow columns and large text wrap within a name. */
+        @container (width >= 18rem) {
+            .byline a, a.person { display: inline-block; max-width: 100%; }
+        }
         @container (width < 57rem) {
-            main { display: block; max-width: 42rem; margin-block: var(--section-gap); }
+            .page { display: block; max-width: 42rem; margin-block: var(--section-gap); }
             header {
-                position: static;
                 display: grid;
                 grid-template-columns: 24% minmax(0, 1fr);
                 column-gap: var(--group-gap);
@@ -123,36 +135,44 @@
             h1 { align-self: end; margin: 0; }
             address { align-self: start; }
         }
+        @media (any-pointer: coarse) {
+            .page { --control-padding: .625rem; }
+            h3 a { padding-block: .125rem; }
+        }
         @container (width <= 35rem) {
-            main {
+            .page {
+                --control-padding: .625rem;
                 --copy: 1.0625rem;
                 --section: 1.75rem;
-                --section-gap: 2.25rem;
+                --section-gap: 3rem;
+                --entry-gap: 2rem;
                 --group-gap: 1.25rem;
                 font-size: var(--copy);
                 margin-top: 1.5rem;
             }
-            header { column-gap: var(--inset); }
+            header { grid-template-columns: min(30%, 7rem) minmax(0, 1fr); column-gap: var(--inset); }
             img { grid-row: 1; }
             h1 { align-self: center; }
             address { grid-column: 1 / -1; }
-            summary, address a, .source a { padding-block: .625rem; }
             .degrees { grid-template-columns: 1fr; }
         }
         @media print {
             header { position: static; display: block; }
-            main { display: block; margin-block: 0; width: 100%; }
-            img, summary { display: none; }
+            .page { display: block; margin-block: 0; width: 100%; }
+            img { display: none; }
             h1 { margin-top: 0; }
             address span { flex-basis: auto; }
             address { margin-bottom: var(--group-gap); }
-            details::details-content { content-visibility: visible; display: block; }
+            @supports selector(details::details-content) {
+                summary { display: none; }
+                details::details-content { content-visibility: visible; display: block; }
+            }
             h2, h3 { break-after: avoid; }
         }
     </style>
 </head>
 <body>
-    <main id="main-content">
+    <div class="page">
         <header id="top">
             <img src="assets/daksh-walia-small.jpg" width="626" height="750" alt="Daksh Walia smiling, wearing glasses and a green sweater.">
             <h1>Daksh <em>Walia</em></h1>
@@ -163,7 +183,7 @@
                 <a href="https://github.com/dakshwl">GitHub</a>
             </address>
         </header>
-        <div class="content">
+        <main id="main-content">
             <div id="about">
                 <p>I’m a predoctoral research fellow at the University of Oxford. I’ll begin a PhD in economics at MIT in August 2027.</p>
                 <p>I work in development, labour and environmental economics. I study how labour laws shape women’s employment in India and how social protection programmes affect livelihoods in Ethiopia. My fellowship focuses on a <a href="#experience">cash transfer experiment in Malawi</a>.</p>
@@ -253,7 +273,7 @@
                     <article>
                         <h3>Cash transfers and local economies in Malawi</h3>
                         <p class="byline">Predoctoral research fellow, University of Oxford, 2025 to present</p>
-                        <p class="summary">My fellowship is based at Oxford’s <a href="https://www.csae.ox.ac.uk/centre-for-macro-experimental-development">Centre for Macro-Experimental Development</a> and the Centre for the Study of African Economies. I work with <a href="https://www.dennisegger.com/">Dennis Egger</a>, <a href="https://www.economics.ox.ac.uk/people/john-walker">John Walker</a>, <a href="https://mbrg.bsg.ox.ac.uk/person/winnie-mughogho">Winnie Mughogho</a>, <a href="https://tilmangraff.github.io/">Tilman Graff</a> and <a href="https://djhenning.github.io/">David Henning</a> on a randomised evaluation of cash transfers in Malawi.</p>
+                        <p class="summary">My fellowship is based at Oxford’s <a href="https://www.csae.ox.ac.uk/centre-for-macro-experimental-development">Centre for Macro-Experimental Development</a> and the Centre for the Study of African Economies. I work with <a class="person" href="https://www.dennisegger.com/">Dennis Egger</a>, <a class="person" href="https://www.economics.ox.ac.uk/people/john-walker">John Walker</a>, <a class="person" href="https://mbrg.bsg.ox.ac.uk/person/winnie-mughogho">Winnie Mughogho</a>, <a class="person" href="https://tilmangraff.github.io/">Tilman Graff</a> and <a class="person" href="https://djhenning.github.io/">David Henning</a> on a randomised evaluation of cash transfers in Malawi.</p>
                         <p class="summary">The programme aims to give recipients roughly a year’s income in cash. We study how these transfers affect recipients and how the effects spread to other households and businesses over time.</p>
                         <p class="summary">My work spans nine household and enterprise surveys. I help design questionnaires, train interviewers and check the data as they come in. I also write the code that prepares the survey data for analysis.</p>
                     </article>
@@ -265,7 +285,7 @@
                     <article>
                         <h3>Job vacancies in India</h3>
                         <p class="byline">Research assistant, Ashoka University, 2022 to 2023</p>
-                        <p class="summary">With <a href="https://sites.google.com/view/kanikamahajan/home">Kanika Mahajan</a>, I analysed job postings to study how changes in other countries’ visa policies affected demand for workers in India.</p>
+                        <p class="summary">With <a class="person" href="https://sites.google.com/view/kanikamahajan/home">Kanika Mahajan</a>, I analysed job postings to study how changes in other countries’ visa policies affected demand for workers in India.</p>
                     </article>
                 </div>
             </section>
@@ -317,7 +337,7 @@
                     </ul>
                 </section>
             </div>
-        </div>
-    </main>
+        </main>
+    </div>
 </body>
 </html>
